@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENE 452 · Applied Bioinformatics · Fall </title>
+<meta name="description" content="GENE 452 Applied Bioinformatics at New Mexico State University: topics, why they matter, and how each one is learned through pre-reading, lecture, and hands-on practice.">
+<style>
+  :root{
+    --crimson:#8c0b42;
+    --crimson-dark:#5e0630;
+    --ink:#1d1d1f;
+    --muted:#5b5b66;
+    --line:#e6e3e6;
+    --bg:#fbfaf9;
+    --card:#ffffff;
+    --read:#2a6f97;   /* pre-reading */
+    --lect:#8c0b42;   /* lecture */
+    --hand:#2d8a4e;   /* hands-on */
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--crimson)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,249,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  nav .brand{font-weight:700;color:var(--crimson);text-decoration:none;letter-spacing:.02em}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+  nav ul a{text-decoration:none;color:var(--muted);font-size:15px}
+  nav ul a:hover{color:var(--crimson)}
+  @media(max-width:700px){nav ul{display:none}}
+
+  /* hero */
+  header.hero{background:linear-gradient(135deg,var(--crimson) 0%,var(--crimson-dark) 100%);color:#fff;position:relative;overflow:hidden}
+  header.hero::after{content:"ATGCTAGCTAGGCTCAGCTCGCTAGCTA GATTTGGGGTTCAAAGCAGTATCG TAGCTAGCTAGCTAGGCTCAGCTCGCTA ATGGCTTACGATTAGCATTAGCATTAG";position:absolute;right:-40px;bottom:-10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:44px;line-height:1.1;opacity:.07;width:720px;word-break:break-all;pointer-events:none}
+  .hero .wrap{padding-top:70px;padding-bottom:70px;position:relative;z-index:1}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;opacity:.85;margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px}
+  .hero p.lead{font-size:20px;max-width:640px;margin:0 0 26px;opacity:.95}
+  .meta{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:14px}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:720px}
+
+  /* learning cycle */
+  .cycle{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;border-top:6px solid var(--c)}
+  .step .num{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+  .step h3{margin:6px 0 4px;font-size:24px}
+  .step .tag{font-weight:600;color:var(--c);margin:0 0 10px}
+  .step p{margin:0;color:var(--muted);font-size:16px}
+  .arrow{display:flex;align-items:center;font-size:28px;color:#c4bfc4}
+  @media(max-width:820px){.cycle{grid-template-columns:1fr}.arrow{justify-content:center;transform:rotate(90deg);height:24px}}
+  .callout{margin-top:26px;background:#fff6f9;border:1px solid #f1d3df;border-radius:var(--radius);padding:18px 22px;font-size:16px}
+
+  /* topics */
+  .module{margin:0 0 42px}
+  .module-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  .module-head .m{font-weight:800;color:var(--crimson);font-size:14px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .module-head h3{margin:0;font-size:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  .topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .topic:hover{box-shadow:0 10px 26px rgba(0,0,0,.07);transform:translateY(-2px)}
+    .topic h4{margin:0 0 8px;font-size:19px;line-height:1.3}
+  .why{font-size:15.5px;margin:0 0 14px;color:#33333a}
+  .why b{color:var(--crimson)}
+  .trio{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px}
+  .trio li{font-size:14.5px;display:flex;gap:9px;align-items:flex-start;color:#3a3a42}
+  .dot{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;color:#fff;margin-top:2px;min-width:74px;text-align:center}
+  .d-read{background:var(--read)} .d-lect{background:var(--lect)} .d-hand{background:var(--hand)}
+  .topic.milestone{background:#f4f2f4;border-style:dashed;align-self:start}
+  .topic.milestone h4{color:var(--crimson)}
+
+  /* tools */
+  .tools{display:flex;flex-wrap:wrap;gap:10px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:15px}
+  .tool b{color:var(--crimson)}
+
+  /* grading */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);font-size:16px}
+  th{background:#f4f2f4;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  td.pts{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+
+  footer{background:#1d1d1f;color:#cfcfd4;padding:40px 0;font-size:15px}
+  footer a{color:#fff}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">GENE 452</a>
+    <ul>
+      <li><a href="#how">How we learn</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#grading">Grading</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">New Mexico State University · Fall </p>
+    <h1>GENE 452<br>Applied Bioinformatics</h1>
+    <p class="lead">From DNA sequences to biological answers. Learn to find, analyze and interpret genomic and transcriptomic data, and to explain what it means.</p>
+    <div class="meta">
+      <span class="pill">Tue &amp; Thu · 1:30–2:45 PM</span>
+      <span class="pill">3 credit hours</span>
+      <span class="pill">Instructor: Dr. Paulo Izquierdo</span>
+    </div>
+  </div>
+</header>
+
+<!-- HOW WE LEARN -->
+<section id="how">
+  <div class="wrap">
+    <h2>How we learn: read it, understand it, do it</h2>
+    <p class="sub">Most topics in this course follow the same three steps. Each step builds on the one before, so come prepared and every class will make more sense.</p>
+
+    <div class="cycle">
+      <div class="step" style="--c:var(--read)">
+        <div class="num">Step 1</div>
+        <h3>Pre-reading</h3>
+        <p class="tag">Get the context</p>
+        <p>Before each class you read a short scientific article. You arrive knowing the question being asked and why it matters, and we discuss it together in class.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step" style="--c:var(--lect)">
+        <div class="num">Step 2</div>
+        <h3>Lecture</h3>
+        <p class="tag">Go deeper</p>
+        <p>In class we cover the concepts, methods and file types behind each approach.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step" style="--c:var(--hand)">
+        <div class="num">Step 3</div>
+        <h3>Hands-on</h3>
+        <p class="tag">Get it!</p>
+        <p>You run the analysis yourself on real data in Linux, R or Python, then write up what the output means biologically.</p>
+      </div>
+    </div>
+
+    <div class="callout"><b>Tip:</b> Bring a computer to every hands-on session. If you don't have one, you can use the NMSU computer labs and libraries.</div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section id="topics" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>What we cover, and why it matters</h2>
+    <p class="sub">The course follows the path data takes in a real genomics project: generating sequences, finding and comparing them, measuring gene activity, interpreting genomes, and finally connecting DNA to traits.</p>
+
+    <!-- Module 1 -->
+    <div class="module">
+      <div class="module-head"><span class="m">Module 1</span><h3>Getting started</h3></div>
+      <div class="grid">
+        <article class="topic">
+          <h4>What is bioinformatics?</h4>
+          <p class="why"><b>Why it matters:</b> Biology now produces far more data than anyone can read by eye. Bioinformatics is the set of tools that turns that data into biological answers.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Ten simple rules for getting started with bioinformatics</li>
+            <li><span class="dot d-lect">Lecture</span>The field, the data stages, and what bioinformaticians actually do</li>
+            <li><span class="dot d-hand">Hands-on</span>Linux Bootcamp (independent work)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Module 2 -->
+    <div class="module">
+      <div class="module-head"><span class="m">Module 2</span><h3>From molecules to sequences</h3></div>
+      <div class="grid">
+        <article class="topic">
+          <h4>Linux, supercomputing &amp; nucleic acids</h4>
+          <p class="why"><b>Why it matters:</b> Most genomics tools run from the command line on high-performance computers. And you can only interpret a sequence if you understand DNA → RNA → protein.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Shell, paths, permissions, the Discovery HPC cluster; review of nucleic acids</li>
+            <li><span class="dot d-hand">Hands-on</span>Navigating and managing files on Discovery</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <h4>Genome sequencing technologies</h4>
+          <p class="why"><b>Why it matters:</b> Every analysis starts with sequencing data, and each platform fails in its own way. Knowing them tells you what you can trust in your data.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Sanger, SNP chips, short and long reads, quality scores, coverage, assembly</li>
+            <li><span class="dot d-hand">Hands-on</span>R Bootcamp and whole-genome SNP array data</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="module">
+      <div class="module-head"><span class="m">Module 3</span><h3>Finding and comparing sequences</h3></div>
+      <div class="grid">
+        <article class="topic">
+          <h4>Genomic databases &amp; information resources</h4>
+          <p class="why"><b>Why it matters:</b> Millions of genomes and datasets are already public. Knowing where to look, and how to cite versions and accessions, lets you ask new questions without new sequencing.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Primary, secondary and specialized databases; NCBI, Ensembl, UniProt, Phytozome; FAIR data</li>
+            <li><span class="dot d-hand">Hands-on</span>Database Spotlight: you teach the class a database</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <h4>Sequence alignment</h4>
+          <p class="why"><b>Why it matters:</b> "What gene is this?" and "Does another species have it?" are answered by alignment. It is one of the most used tools in all of biology.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Pairwise vs. multiple alignment, global vs. local, similarity vs. homology</li>
+            <li><span class="dot d-hand">Hands-on</span>Identify a gene with NCBI BLAST and R</li>
+          </ul>
+        </article>
+        <article class="topic milestone">
+          <h4>Exam 1</h4>
+          <p class="why">A review and practice session, then the exam. Covers Modules 1–3.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="module">
+      <div class="module-head"><span class="m">Module 4</span><h3>From genomes to traits</h3></div>
+      <div class="grid">
+        <article class="topic">
+          <h4>Gene expression (RNA-seq)</h4>
+          <p class="why"><b>Why it matters:</b> Every cell carries the same genome, yet roots and leaves behave differently. RNA-seq shows which genes are turned on, where, and when.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Costa-Silva et al. (2023), differential expression methods</li>
+            <li><span class="dot d-lect">Lecture</span>FASTQ → BAM → counts, normalization, DESeq2, fold change, volcano plots</li>
+            <li><span class="dot d-hand">Hands-on</span>A real RNA-seq analysis in R</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <h4>Genome annotation &amp; machine learning</h4>
+          <p class="why"><b>Why it matters:</b> A genome is just letters until we know where the genes are and what they do. Bad annotations spread from one database to the next, so you need to know how to check them.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Structural vs. functional annotation, repeat masking, gene evidence, N50, BUSCO, GO terms</li>
+            <li><span class="dot d-hand">Hands-on</span>Predicting gene function with machine learning</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <h4>Comparative genomics</h4>
+          <p class="why"><b>Why it matters:</b> Why is one species drought tolerant and its relative not? Comparing genomes shows gained, lost and rearranged genes, which gives you hypotheses about traits.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Assigned article for the session</li>
+            <li><span class="dot d-lect">Lecture</span>Orthologs vs. paralogs, synteny, gene families, genome rearrangements</li>
+            <li><span class="dot d-hand">Hands-on</span>Comparative genomics analysis</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <h4>QTL mapping, GWAS &amp; genomic prediction</h4>
+          <p class="why"><b>Why it matters:</b> These methods connect DNA to traits. They are how we find genes behind traits and how breeders select better plants and animals before testing them in the field.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>Intro to markers &amp; QTL mapping; advantages and limitations of GWAS</li>
+            <li><span class="dot d-lect">Lecture</span>LOD and Manhattan plots, population structure, training sets, prediction accuracy</li>
+            <li><span class="dot d-hand">Hands-on</span>Run QTL and GWAS analyses (two sessions)</li>
+          </ul>
+        </article>
+        <article class="topic milestone">
+          <h4>Exam 2</h4>
+          <p class="why">A review and practice session, then the exam. Covers Module 4.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="module" style="margin-bottom:0">
+      <div class="module-head"><span class="m">Module 5</span><h3>Putting it all together</h3></div>
+      <div class="grid">
+        <article class="topic">
+          <h4>Final project: research proposal &amp; seminar</h4>
+          <p class="why"><b>Why it matters:</b> This is where you use everything. Pick an organism, a gene and a trait that matter, and design a bioinformatics study around them, the way real research projects start.</p>
+          <ul class="trio">
+            <li><span class="dot d-read">Pre-read</span>The literature on your organism, gene and trait</li>
+            <li><span class="dot d-lect">Lecture</span>Proposal structure, using databases, sharing scripts on GitHub</li>
+            <li><span class="dot d-hand">Hands-on</span>Write the proposal and present it to the class</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <h2>Tools you will use</h2>
+    <p class="sub">You will build practical skills with tools used every day in research labs and industry.</p>
+    <div class="tools">
+      <span class="tool"><b>Linux</b> command line</span>
+      <span class="tool"><b>Discovery</b> HPC cluster (NMSU)</span>
+      <span class="tool"><b>R</b> &amp; RStudio / R Markdown</span>
+      <span class="tool"><b>Python</b></span>
+      <span class="tool"><b>VS Code</b></span>
+      <span class="tool"><b>NCBI</b> &amp; BLAST</span>
+      <span class="tool"><b>Ensembl</b></span>
+      <span class="tool"><b>UniProt</b></span>
+      <span class="tool"><b>Phytozome</b></span>
+      <span class="tool"><b>GEO</b> &amp; SRA</span>
+      <span class="tool"><b>DESeq2</b></span>
+      <span class="tool"><b>GitHub</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- GRADING -->
+<section id="grading" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap two">
+    <div>
+      <h2>How you're assessed</h2>
+      <p class="sub" style="margin-bottom:18px">Half of your grade comes from hands-on work. The goal is not just to run tools but to explain what the results mean biologically.</p>
+      
+    </div>
+    <table>
+      <thead><tr><th>Component</th><th style="text-align:right">Points</th></tr></thead>
+      <tbody>
+        <tr><td>Drills / hands-on activities (10)</td><td class="pts">500</td></tr>
+        <tr><td>Section exams (2)</td><td class="pts">200</td></tr>
+        <tr><td>Bioinformatics Database Spotlight</td><td class="pts">100</td></tr>
+        <tr><td>Final project</td><td class="pts">100</td></tr>
+        <tr><td>Attendance</td><td class="pts">100</td></tr>
+        <tr><td><b>Total</b></td><td class="pts">1,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">GENE 452 · Applied Bioinformatics</b><br>New Mexico State University · Fall </div>
+    <div>Dr. Paulo Izquierdo · <a href="mailto:pizquier@nmsu.edu">pizquier@nmsu.edu</a><br>Office hours: right after class, or by appointment via Canvas</div>
+  </div>
+</footer>
+
+</body>
+</html>
